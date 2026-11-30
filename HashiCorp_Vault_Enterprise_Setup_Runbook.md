@@ -1,6 +1,6 @@
 # HashiCorp Vault — Complete Enterprise Infrastructure Setup Runbook
 
-**Document ID:** `VAULT-SETUP-2026-V6`  
+**Document ID:** `VAULT-SETUP-2026`  
 **Organization:** ABC Company  
 **Primary Vault Server Hostname:** `vault-server`  
 **Operating System:** Ubuntu Server 24.04 / 26.04 LTS (`x86_64`)  
