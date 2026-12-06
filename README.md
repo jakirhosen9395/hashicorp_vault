@@ -13,9 +13,9 @@ Production-ready **HashiCorp Vault** deployment, automated off-site backup, and 
 
 | Order | Runbook File | Purpose |
 | :---: | :--- | :--- |
-| **1** | [`HashiCorp_Vault_Enterprise_Setup_Runbook.md`](./01_HashiCorp_Vault_Enterprise_Setup_Runbook.md) | End-to-end production provisioning of HashiCorp Vault (`2.2.2-1`), TLS, Shamir initialization, 6-folder KV-v2 hierarchy, 11 RBAC ACL policies, TOTP MFA, First-Login Password Gate, and the `create-vault-user` onboarding utility. |
-| **2** | [`hashicorp_vault_automated_backup_setup_runbook.md`](./02_hashicorp_vault_automated_backup_setup_runbook.md) | Automated daily Raft snapshot & system-config backups, AES-256-CBC (PBKDF2) encryption, SHA-256 verification, least-privilege AWS S3 uploads, 30-day local retention, and `msmtp` HTML email alerts. |
-| **3** | [`vault_disaster_recovery.md`](./03_vault_disaster_recovery.md) | Complete on-demand Disaster Recovery & restoration on a fresh Ubuntu LTS server (works with any IP address) from either a **Local Backup Archive** or an **AWS S3 Bucket**. |
+| **1** | [`HashiCorp_Vault_Enterprise_Setup_Runbook.md`](./Projects/01_HashiCorp_Vault_Enterprise_Setup_Runbook.md) | End-to-end production provisioning of HashiCorp Vault (`2.2.2-1`), TLS, Shamir initialization, 6-folder KV-v2 hierarchy, 11 RBAC ACL policies, TOTP MFA, First-Login Password Gate, and the `create-vault-user` onboarding utility. |
+| **2** | [`hashicorp_vault_automated_backup_setup_runbook.md`](./Projects/02_hashicorp_vault_automated_backup_setup_runbook.md) | Automated daily Raft snapshot & system-config backups, AES-256-CBC (PBKDF2) encryption, SHA-256 verification, least-privilege AWS S3 uploads, 30-day local retention, and `msmtp` HTML email alerts. |
+| **3** | [`vault_disaster_recovery.md`](./Projects/03_vault_disaster_recovery.md) | Complete on-demand Disaster Recovery & restoration on a fresh Ubuntu LTS server (works with any IP address) from either a **Local Backup Archive** or an **AWS S3 Bucket**. |
 
 ---
 
@@ -65,9 +65,9 @@ Before starting, ensure you have:
 
 ## Execution Order
 
-1. **Provision Vault:** Follow [`HashiCorp_Vault_Enterprise_Setup_Runbook.md`](./01_HashiCorp_Vault_Enterprise_Setup_Runbook.md) from Stage 1 through Stage 14.
-2. **Configure Automated Backups:** Follow [`hashicorp_vault_automated_backup_setup_runbook.md`](./02_hashicorp_vault_automated_backup_setup_runbook.md) to set up AWS S3, `msmtp`, AppRole, and daily cron backups.
-3. **Test Disaster Recovery:** Use [`vault_disaster_recovery.md`](./03_vault_disaster_recovery.md) whenever you need to test DR drills or restore Vault onto a fresh server.
+1. **Provision Vault:** Follow [`HashiCorp_Vault_Enterprise_Setup_Runbook.md`](./Projects/01_HashiCorp_Vault_Enterprise_Setup_Runbook.md) from Stage 1 through Stage 14.
+2. **Configure Automated Backups:** Follow [`hashicorp_vault_automated_backup_setup_runbook.md`](./Projects/02_hashicorp_vault_automated_backup_setup_runbook.md) to set up AWS S3, `msmtp`, AppRole, and daily cron backups.
+3. **Test Disaster Recovery:** Use [`vault_disaster_recovery.md`](./Projects/03_vault_disaster_recovery.md) whenever you need to test DR drills or restore Vault onto a fresh server.
 
 ---
 
