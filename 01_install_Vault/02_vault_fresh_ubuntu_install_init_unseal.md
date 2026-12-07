@@ -301,24 +301,44 @@ Do **not** add Vault environment variables separately to `/root/.bashrc`, `/home
 
 On Ubuntu, `/etc/environment` is a system-wide environment configuration file read by PAM login sessions. Edit it as root:
 
+
 ```bash
-sudoedit /etc/environment
-```
-
-Keep any existing entries. Add or update these two lines:
-
-```text
+sudo tee -a /etc/environment > /dev/null <<EOF
 VAULT_ADDR="https://192.168.200.94:8200"
 VAULT_CACERT="/usr/local/share/ca-certificates/vault-server.crt"
+EOF
 ```
 
-Use the canonical server address chosen in Section 5. Do not add `export` to `/etc/environment`.
+System-wide Bash configuration
+
+```bash
+sudo tee /etc/profile.d/vault.sh > /dev/null <<'EOF'
+export VAULT_ADDR="https://192.168.200.94:8200"
+export VAULT_CACERT="/usr/local/share/ca-certificates/vault-server.crt"
+EOF
+
+sudo chmod 644 /etc/profile.d/vault.sh
+```
+
+Interactive Bash shell automatically load
+
+```bash
+sudo tee -a /etc/bash.bashrc > /dev/null <<'EOF'
+
+# Load HashiCorp Vault environment variables
+if [ -r /etc/profile.d/vault.sh ]; then
+    . /etc/profile.d/vault.sh
+fi
+EOF
+```
 
 Save and exit. Then **log out completely and log back in** for the new system-wide environment to be applied to the login session.
 
 Check as the normal user:
 
 ```bash
+source /etc/environment
+source /etc/profile.d/vault.sh
 echo "$VAULT_ADDR"
 echo "$VAULT_CACERT"
 vault status
